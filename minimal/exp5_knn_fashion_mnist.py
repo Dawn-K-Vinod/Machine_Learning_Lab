@@ -7,7 +7,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report
 
 # --- Part 2 ---
-fashion_mnist = fetch_openml('Fashion-MNIST')
+fashion_mnist = fetch_openml('Fashion-MNIST', cache=True)
 X, y = fashion_mnist.data, fashion_mnist.target.astype(int)
 
 X_subset, _, y_subset, _ = train_test_split(
