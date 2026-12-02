@@ -1,17 +1,13 @@
 """Experiment 5 — KNN Image Classification on Fashion-MNIST."""
 
-# --- Part 1 ---
-from sklearn.datasets import _openml, fetch_openml
-_openml._OPENML_PREFIX = "https://www.openml.org/"
-
-############ from sklearn.datasets import fetch_openml
+# --- Part 1 --
+from sklearn.datasets import fetch_openml
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report
 
 # --- Part 2 ---
-fashion_mnist = fetch_openml(data_id=40996, as_frame=False, cache=True)
-############ fashion_mnist = fetch_openml('Fashion-MNIST', version=1, as_frame=False, cache=True)
+fashion_mnist = fetch_openml('Fashion-MNIST')
 X, y = fashion_mnist.data, fashion_mnist.target.astype(int)
 
 X_subset, _, y_subset, _ = train_test_split(
