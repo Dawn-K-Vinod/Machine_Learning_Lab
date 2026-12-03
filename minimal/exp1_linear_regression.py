@@ -28,8 +28,8 @@ w = 0
 b = 0
 learning_rate = 0.01
 epochs = 1000
-n = len(y_train)
 x = X_train_scaled.flatten()
+n = len(x)
 
 for i in range(epochs):
     y_pred = w * x + b
